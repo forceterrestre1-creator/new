@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>718Digital - Agence de Communication Digitale Abidjan</title>
+    <meta name="description" content="Agence de communication digitale à Abidjan, Côte d'Ivoire. Services de conception, digitalisation, impression et boutique en ligne.">
+    
+    <!-- PWA Meta -->
+    <meta name="theme-color" content="#E94560">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="718Digital">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E94560',
+                        secondary: '#1A1A2E',
+                        gold: '#FFD700',
+                        dark: '#0F0F0F',
+                        light: '#FFFFFF'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Glassmorphism Styles */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dark .glass {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-button {
+            background: rgba(233, 69, 96, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-button:hover {
+            background: rgba(233, 69, 96, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.3);
+        }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .dark .glass-nav {
+            background: rgba(15, 15, 15, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Smooth transitions */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(233, 69, 96, 0.5);
+            border-radius: 4px;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* Modal overlay */
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body class="bg-light dark:bg-dark text-secondary dark:text-light min-h-screen">
+    <!-- Navigation -->
+    <nav class="glass-nav fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <span class="text-2xl font-bold text-primary">✧ 718Digital</span>
+                    </div>
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-4">
+                            <a href="#home" class="glass-button px-3 py-2 rounded-md text-sm font-medium">Accueil</a>
+                            <a href="#services" class="glass-button px-3 py-2 rounded-md text-sm font-medium">Services</a>
+                            <a href="#shop" class="glass-button px-3 py-2 rounded-md text-sm font-medium">Boutique</a>
+                            <a href="#about" class="glass-button px-3 py-2 rounded-md text-sm font-medium">À propos</a>
+                            <a href="#contact" class="glass-button px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- Dark Mode Toggle -->
+                    <button id="darkModeToggle" class="glass-button p-2 rounded-full">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:inline"></i>
+                    </button>
+                    
+                    <!-- Cart -->
+                    <button id="cartButton" class="glass-button p-2 rounded-full relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    
+                    <!-- Mobile menu button -->
+                    <button id="mobileMenuButton" class="md:hidden glass-button p-2 rounded-full">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass m-4">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium">Accueil</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium">Services</a>
+                <a href="#shop" class="block px-3 py-2 rounded-md text-base font-medium">Boutique</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium">À propos</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="pt-16">
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
+                    <span class="text-primary">✧</span> 718Digital
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-80">
+                    Agence de Communication Digitale à Abidjan, Côte d'Ivoire
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#services" class="glass-button px-8 py-4 text-lg font-semibold">
+                        Découvrir nos services
+                    </a>
+                    <a href="#contact" class="glass-button px-8 py-4 text-lg font-semibold">
+                        Nous contacter
+                    </a>
+                </div>
+                
+                <!-- Services Categories Preview -->
+                <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="glass p-6 text-center animate-fade-in">
+                        <i class="fas fa-palette text-4xl text-primary mb-3"></i>
+                        <h3 class="font-semibold">Digi-Concept</h3>
+                        <p class="text-sm opacity-70">Conception</p>
+                    </div>
+                    <div class="glass p-6 text-center animate-fade-in">
+                        <i class="fas fa-laptop text-4xl text-primary mb-3"></i>
+                        <h3 class="font-semibold">Digitalisation</h3>
+                        <p class="text-sm opacity-70">Services digitaux</p>
+                    </div>
+                    <div class="glass p-6 text-center animate-fade-in">
+                        <i class="fas fa-print text-4xl text-primary mb-3"></i>
+                        <h3 class="font-semibold">Digi-Print</h3>
+                        <p class="text-sm opacity-70">Impression</p>
+                    </div>
+                    <div class="glass p-6 text-center animate-fade-in">
+                        <i class="fas fa-shopping-bag text-4xl text-primary mb-3"></i>
+                        <h3 class="font-semibold">Digi-Shop</h3>
+                        <p class="text-sm opacity-70">Boutique</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Services Section -->
+        <section id="services" class="py-20 px-4">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">
+                    Nos <span class="text-primary">Services</span>
+                </h2>
+                
+                <!-- Service Categories Tabs -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="service-tab glass-button px-6 py-3 font-semibold active" data-category="digi-concept">
+                        <i class="fas fa-palette mr-2"></i>Digi-Concept
+                    </button>
+                    <button class="service-tab glass-button px-6 py-3 font-semibold" data-category="digitalisation">
+                        <i class="fas fa-laptop mr-2"></i>Digitalisation
+                    </button>
+                    <button class="service-tab glass-button px-6 py-3 font-semibold" data-category="digi-print">
+                        <i class="fas fa-print mr-2"></i>Digi-Print
+                    </button>
+                    <button class="service-tab glass-button px-6 py-3 font-semibold" data-category="digi-shop">
+                        <i class="fas fa-shopping-bag mr-2"></i>Digi-Shop
+                    </button>
+                </div>
+                
+                <!-- Services Grid -->
+                <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Services will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Shop Section -->
+        <section id="shop" class="py-20 px-4">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">
+                    Notre <span class="text-primary">Boutique</span>
+                </h2>
+                
+                <div id="shopGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Shop items will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="py-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">
+                    À <span class="text-primary">Propos</span>
+                </h2>
+                
+                <div class="glass p-8 mb-8">
+                    <h3 class="text-2xl font-bold mb-4">718Digital - Votre partenaire digital</h3>
+                    <p class="mb-4">
+                        Basée à Abidjan, Côte d'Ivoire, 718Digital est une agence de communication digitale complète 
+                        offrant des services de conception, digitalisation, impression et une boutique en ligne.
+                    </p>
+                    <p class="mb-4">
+                        Notre mission est d'accompagner les entreprises et particuliers dans leur transformation 
+                        digitale avec des solutions innovantes et personnalisées.
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary">230+</div>
+                            <div class="text-sm opacity-70">Services</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary">500+</div>
+                            <div class="text-sm opacity-70">Clients</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary">5+</div>
+                            <div class="text-sm opacity-70">Années</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary">100%</div>
+                            <div class="text-sm opacity-70">Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">
+                    Nous <span class="text-primary">Contacter</span>
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="glass p-8">
+                        <h3 class="text-2xl font-bold mb-6">Informations</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-primary w-8"></i>
+                                <span>Abidjan, Côte d'Ivoire</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-primary w-8"></i>
+                                <span>+225 XX XX XX XX XX</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-primary w-8"></i>
+                                <span>contact@718digital.ci</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-primary w-8"></i>
+                                <span>Lun - Sam: 8h - 18h</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-semibold mb-4">Suivez-nous</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="glass-button p-3 rounded-full">
+                                    <i class="fab fa-facebook"></i>
+                                </a>
+                                <a href="#" class="glass-button p-3 rounded-full">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="glass-button p-3 rounded-full">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="#" class="glass-button p-3 rounded-full">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass p-8">
+                        <h3 class="text-2xl font-bold mb-6">Formulaire</h3>
+                        <form id="contactForm" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Nom</label>
+                                <input type="text" class="w-full glass px-4 py-3 rounded-lg focus:outline-none focus:border-primary" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Email</label>
+                                <input type="email" class="w-full glass px-4 py-3 rounded-lg focus:outline-none focus:border-primary" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Téléphone</label>
+                                <input type="tel" class="w-full glass px-4 py-3 rounded-lg focus:outline-none focus:border-primary">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Message</label>
+                                <textarea rows="4" class="w-full glass px-4 py-3 rounded-lg focus:outline-none focus:border-primary" required></textarea>
+                            </div>
+                            <button type="submit" class="w-full glass-button py-3 font-semibold">
+                                Envoyer
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="glass-nav py-8 mt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="mb-4">
+                <span class="text-2xl font-bold text-primary">✧ 718Digital</span>
+            </div>
+            <p class="opacity-70 mb-4">
+                Agence de Communication Digitale - Abidjan, Côte d'Ivoire
+            </p>
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="#" class="opacity-70 hover:text-primary">Mentions légales</a>
+                <a href="#" class="opacity-70 hover:text-primary">CGV</a>
+                <a href="#" class="opacity-70 hover:text-primary">Politique de confidentialité</a>
+            </div>
+            <p class="opacity-50 text-sm">
+                © 2024 718Digital. Tous droits réservés.
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 modal-overlay z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="glass w-full max-w-2xl max-h-[80vh] overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">Panier</h3>
+                        <button id="closeCart" class="glass-button p-2">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div id="cartItems" class="space-y-4 mb-6">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+                    <div class="border-t border-white/20 pt-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-semibold">Total:</span>
+                            <span class="text-2xl font-bold text-primary" id="cartTotal">0 FCFA</span>
+                        </div>
+                        <button id="checkoutButton" class="w-full glass-button py-3 font-semibold">
+                            Commander
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 modal-overlay z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="glass w-full max-w-2xl max-h-[80vh] overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">Finaliser la commande</h3>
+                        <button id="closeCheckout" class="glass-button p-2">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <form id="checkoutForm" class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Nom</label>
+                                <input type="text" name="name" class="w-full glass px-4 py-3 rounded-lg focus:outline-none focus:border-primary" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Prénom</label>
+                                <input type="text" name="firstname" class="w-full glass px-4 py-3 rounded-lg focus:outline-none focus:border-primary" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" name="email" class="w-full glass px-4 py-3 rounded-lg focus:outline-none focus:border-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Téléphone</label>
+                            <input type="tel" name="phone" class="w-full glass px-4 py-3 rounded-lg focus:outline-none focus:border-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Adresse</label>
+                            <textarea name="address" rows="2" class="w-full glass px-4 py-3 rounded-lg focus:outline-none focus:border-primary" required></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Mode de paiement</label>
+                            <select name="payment" class="w-full glass px-4 py-3 rounded-lg focus:outline-none focus:border-primary" required>
+                                <option value="">Choisir...</option>
+                                <option value="orange-money">Orange Money</option>
+                                <option value="mtn-moov">MTN Moov</option>
+                                <option value="wave">Wave</option>
+                                <option value="espece">Espèces</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Code fidélité (optionnel)</label>
+                            <input type="text" name="loyalty" class="w-full glass px-4 py-3 rounded-lg focus:outline-none focus:border-primary" placeholder="CODE FIDELITE">
+                        </div>
+                        <div class="border-t border-white/20 pt-4">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="font-semibold">Total à payer:</span>
+                                <span class="text-2xl font-bold text-primary" id="checkoutTotal">0 FCFA</span>
+                            </div>
+                            <button type="submit" class="w-full glass-button py-3 font-semibold">
+                                Confirmer la commande
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- WhatsApp Chatbot -->
+    <a href="https://wa.me/225XXXXXXXX" target="_blank" class="fixed bottom-6 right-6 glass-button p-4 rounded-full z-40 hover:scale-110 transition-transform">
+        <i class="fab fa-whatsapp text-3xl text-green-500"></i>
+    </a>
+    
+    <!-- Loyalty Program Modal -->
+    <div id="loyaltyModal" class="fixed bottom-24 right-6 glass p-6 z-40 hidden">
+        <div class="flex justify-between items-center mb-4">
+            <h4 class="font-bold">Programme Fidélité</h4>
+            <button id="closeLoyalty" class="glass-button p-2">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <p class="text-sm mb-4">Cumulez des points et obtenez des réductions!</p>
+        <div class="text-center">
+            <div class="text-3xl font-bold text-primary mb-2" id="loyaltyPoints">0</div>
+            <div class="text-sm opacity-70">Points</div>
+        </div>
+    </div>
+    
+    <button id="loyaltyButton" class="fixed bottom-6 right-20 glass-button p-4 rounded-full z-40">
+        <i class="fas fa-gift text-2xl"></i>
+    </button>
+    
+    <script>
+        // Data
+        const servicesData = {
+            'digi-concept': {
+                'Logo & Identité': [
+                    { name: 'Logo Essentiel', price: 75000, prompt: 'Logo professionnel moderne avec symbole ✧, typographie élégante, couleur rouge #E94560 et bleu nuit #1A1A2E, fond blanc épuré, style minimaliste — 16:9' },
+                    { name: 'Logo Premium', price: 150000, prompt: 'Logo premium 3D avec effet doré, symbole ✧ en relief, couleur rouge #E94560 et or #FFD700, fond noir élégant, style luxueux — 16:9' },
+                    { name: 'Identité Complète', price: 250000, prompt: 'Branding kit complet avec logo, cartes de visite, papier à en-tête, enveloppes, style professionnel, couleurs rouge #E94560 et bleu nuit #1A1A2E, fond blanc — 16:9' },
+                    { name: 'Charte Graphique', price: 100000, prompt: 'Palette de couleurs Pantone, échantillons de couleurs rouge #E94560, bleu nuit #1A1A2E, or #FFD700, typographies modernes, fond blanc — 16:9' },
+                    { name: 'Cartes de visite 100', price: 8000, prompt: 'Cartes de visite premium en pile, papier cartonné, design épuré, couleurs rouge et bleu nuit, logo visible, fond blanc — 16:9' },
+                    { name: 'Cartes de visite 500', price: 25000, prompt: 'Pile de 500 cartes de visite professionnelles, design moderne, couleurs rouge #E94560 et blanc, fond blanc — 16:9' },
+                    { name: 'Cartes de visite 1000', price: 40000, prompt: 'Boîte élégante contenant 1000 cartes de visite premium, design soigné, couleurs 718Digital, fond blanc — 16:9' },
+                    { name: 'Papier à en-tête', price: 15000, prompt: 'Papier à en-tête professionnel A4, logo 718Digital en haut, mise en page élégante, fond blanc pur — 16:9' },
+                    { name: 'Factures/Devis', price: 20000, prompt: 'Facture professionnelle et devis personnalisés, design structuré, logo 718Digital, en-tête élégant, fond blanc — 16:9' },
+                    { name: 'Enveloppes', price: 12000, prompt: 'Enveloppes personnalisées avec logo 718Digital, papier premium, couleur rouge #E94560, fond blanc — 16:9' },
+                    { name: 'Packaging', price: 50000, prompt: 'Emballage personnalisé design, boîte élégante avec logo 718Digital, couleurs rouge et bleu nuit, fond blanc — 16:9' },
+                    { name: 'Badges', price: 20000, prompt: 'Badges PVC professionnels avec logo 718Digital, porte-badges, fond blanc — 16:9' },
+                    { name: 'Tampons', price: 10000, prompt: 'Tampons encre personnalisés avec logo 718Digital, design professionnel, fond blanc — 16:9' }
+                ],
+                'Photographie': [
+                    { name: 'Shooting produit studio', price: 50000, prompt: 'Produit en studio photographie professionnelle, éclairage parfait, fond blanc pur, mise en scène élégante — 16:9' },
+                    { name: 'Photo e-commerce', price: 100000, prompt: 'Produits e-commerce photographie professionnelle, fond blanc pur, mise en scène commerciale, style moderne — 16:9' },
+                    { name: 'Portrait professionnel', price: 25000, prompt: 'Portrait professionnel studio, éclairage doux, fond blanc, tenue élégante, expression confiante — 16:9' },
+                    { name: 'Photo mariage', price: 200000, prompt: 'Mariage élégant en Côte d\'Ivoire, couple souriant, décor luxueux, photographie professionnelle — 16:9' },
+                    { name: 'Photo événementielle', price: 100000, prompt: 'Événement festif en Côte d\'Ivoire, foule heureuse, photographie professionnelle, ambiance chaleureuse — 16:9' },
+                    { name: 'Photo de mode', price: 75000, prompt: 'Mode africaine stylée, mannequin élégant, couleurs vibrantes, fond blanc, photographie professionnelle — 16:9' },
+                    { name: 'Photo drone', price: 150000, prompt: 'Vue aérienne drone d\'Abidjan, paysage urbain, coucher de soleil, photographie professionnelle — 16:9' },
+                    { name: 'Photo culinaire', price: 60000, prompt: 'Plat gastronomique stylé, présentation soignée, fond blanc, photographie culinaire professionnelle — 16:9' }
+                ],
+                'Vidéo & Production': [
+                    { name: 'Vidéo institutionnelle 30s', price: 150000, prompt: 'Vidéo entreprise moderne, écran avec lecture vidéo, équipe professionnelle, fond blanc — 16:9' },
+                    { name: 'Vidéo institutionnelle 60s', price: 250000, prompt: 'Vidéo institutionnelle de qualité, production professionnelle, storyboard visible, fond blanc — 16:9' },
+                    { name: 'Vidéo publicitaire 30s', price: 100000, prompt: 'Vidéo publicitaire impactante, capture d\'écran dynamique, produit mis en avant, fond blanc — 16:9' },
+                    { name: 'Vidéo événementielle', price: 150000, prompt: 'Vidéo événement festif, scène animée, foule, écran de montage, fond blanc — 16:9' },
+                    { name: 'Animation 2D', price: 200000, prompt: 'Animation 2D créative, personnage stylisé, design coloré, fond blanc — 16:9' },
+                    { name: 'Animation 3D', price: 350000, prompt: 'Animation 3D professionnelle, rendu réaliste, objet 3D détaillé, fond blanc — 16:9' },
+                    { name: 'Spot radio 30s', price: 50000, prompt: 'Studio radio professionnel, microphone, casque, ambiance studio, fond blanc — 16:9' },
+                    { name: 'Voix-off FR', price: 25000, prompt: 'Voix-off studio, acteur voix devant microphone, cabine d\'enregistrement, fond blanc — 16:9' },
+                    { name: 'Voix-off Dioula', price: 25000, prompt: 'Voix-off africaine, studio d\'enregistrement, ambiance professionnelle, fond blanc — 16:9' }
+                ],
+                'Infographie & Motion': [
+                    { name: 'Infographie simple', price: 35000, prompt: 'Infographie claire et professionnelle, données visualisées, graphiques modernes, fond blanc — 16:9' },
+                    { name: 'Infographie standard', price: 50000, prompt: 'Infographie professionnelle, présentation de données, design moderne, fond blanc — 16:9' },
+                    { name: 'Infographie complexe', price: 75000, prompt: 'Infographie avancée, multiples visualisations, données complexes, design élégant, fond blanc — 16:9' },
+                    { name: 'Infographie interactive', price: 100000, prompt: 'Infographie interactive digitale, éléments cliquables, design moderne, fond blanc — 16:9' },
+                    { name: 'Carrousel Instagram', price: 65000, prompt: 'Carrousel Instagram design, multiples slides, graphiques colorés, fond blanc — 16:9' },
+                    { name: 'Motion design 30s', price: 150000, prompt: 'Motion design professionnel, animation fluide, données animées, fond blanc — 16:9' },
+                    { name: 'Motion design 60s', price: 250000, prompt: 'Motion design avancé, animation complexe, qualité cinématographique, fond blanc — 16:9' },
+                    { name: 'Infographie animée', price: 50000, prompt: 'Infographie animée GIF, données en mouvement, design dynamique, fond blanc — 16:9' }
+                ],
+                'Story Book & Ebook': [
+                    { name: 'Story Book 10p', price: 25000, prompt: 'Story Book personnalisé, couverture élégante, histoire illustrée, fond blanc — 16:9' },
+                    { name: 'Story Book 20p', price: 45000, prompt: 'Story Book famille, photos personnalisées, mise en page soignée, fond blanc — 16:9' },
+                    { name: 'Story Book 30p', price: 65000, prompt: 'Story Book premium, histoire complète, design luxueux, fond blanc — 16:9' },
+                    { name: 'Album photo', price: 40000, prompt: 'Album photo souvenirs, couverture personnalisée, photos de famille, fond blanc — 16:9' },
+                    { name: 'Ebook PDF', price: 15000, prompt: 'Ebook numérique, couverture design, liseuse tablette, fond blanc — 16:9' },
+                    { name: 'Ebook EPUB', price: 20000, prompt: 'Ebook EPUB sur liseuse, lecture numérique, design moderne, fond blanc — 16:9' },
+                    { name: 'Catalogue interactif', price: 60000, prompt: 'Catalogue interactif digital, produits en ligne, navigation fluide, fond blanc — 16:9' }
+                ],
+                'Graphisme & Design': [
+                    { name: 'Affiche A3 100', price: 40000, prompt: 'Affiche design professionnel, couleurs 718Digital, typographie élégante, fond blanc — 16:9' },
+                    { name: 'Flyers A5 500', price: 15000, prompt: 'Flyers promotion, design accrocheur, couleurs vives, fond blanc — 16:9' },
+                    { name: 'Brochure 100', price: 50000, prompt: 'Brochure entreprise, pliée, design professionnel, fond blanc — 16:9' },
+                    { name: 'Catalogues', price: 80000, prompt: 'Catalogue produits, pages design, mise en page soignée, fond blanc — 16:9' },
+                    { name: 'Kakémono', price: 25000, prompt: 'Kakémono stand exposition, roll-up professionnel, design impactant, fond blanc — 16:9' },
+                    { name: 'Bâche 2x3m', price: 30000, prompt: 'Bâche publicitaire 2x3m, impression grand format, design impactant, fond blanc — 16:9' },
+                    { name: 'Bâche 4x6m', price: 120000, prompt: 'Grande bâche publicitaire 4x6m, affichage extérieur, design spectaculaire, fond blanc — 16:9' },
+                    { name: 'Banderoles', price: 20000, prompt: 'Banderole déroulante, affichage événementiel, design dynamique, fond blanc — 16:9' }
+                ]
+            },
+            'digitalisation': {
+                'Sites web': [
+                    { name: 'Site vitrine 5p', price: 150000, prompt: 'Site web vitrine moderne, page d\'accueil design, navigation claire, fond blanc — 16:9' },
+                    { name: 'Site e-commerce 20p', price: 300000, prompt: 'Boutique en ligne e-commerce, produits affichés, panier visible, fond blanc — 16:9' },
+                    { name: 'Blog', price: 200000, prompt: 'Blog professionnel design, articles récents, mise en page épurée, fond blanc — 16:9' },
+                    { name: 'Landing page', price: 75000, prompt: 'Landing page impactante, appel à l\'action, design convertissant, fond blanc — 16:9' },
+                    { name: 'Site institutionnel', price: 500000, prompt: 'Site institutionnel d\'entreprise, pages professionnelles, design élégant, fond blanc — 16:9' },
+                    { name: 'Maintenance', price: 50000, prompt: 'Maintenance site web, sécurité, mise à jour, interface technique, fond blanc — 16:9' }
+                ],
+                'Applications': [
+                    { name: 'iOS 1 écran', price: 1000000, prompt: 'Application iOS, interface élégante, iPhone design, fond blanc — 16:9' },
+                    { name: 'Android 1 écran', price: 800000, prompt: 'Application Android, interface moderne, smartphone, fond blanc — 16:9' },
+                    { name: 'iOS 5 écrans', price: 3000000, prompt: 'Application iOS multiple écrans, navigation fluide, design soigné, fond blanc — 16:9' },
+                    { name: 'Android 5 écrans', price: 2500000, prompt: 'Application Android multiple écrans, interface complète, fond blanc — 16:9' },
+                    { name: 'PWA', price: 500000, prompt: 'Progressive Web App, application web installable, design moderne, fond blanc — 16:9' },
+                    { name: 'Espace client', price: 250000, prompt: 'Espace client sécurisé, tableau de bord, interface utilisateur, fond blanc — 16:9' }
+                ],
+                'Réseaux sociaux': [
+                    { name: 'Création page', price: 35000, prompt: 'Page Facebook professionnelle créée, cover design, photo de profil, fond blanc — 16:9' },
+                    { name: 'CM 1 mois', price: 85000, prompt: 'Community manager en action, planning de contenu, écran réseau social, fond blanc — 16:9' },
+                    { name: 'CM 3 mois', price: 220000, prompt: 'Community management trimestriel, stratégie de contenu, fond blanc — 16:9' },
+                    { name: 'Stratégie contenu', price: 200000, prompt: 'Stratégie de contenu digitale, calendrier éditorial, fond blanc — 16:9' },
+                    { name: 'Calendrier', price: 100000, prompt: 'Calendrier éditorial, planning de posts, contenu organisé, fond blanc — 16:9' },
+                    { name: 'Campagne influence', price: 100000, prompt: 'Campagne d\'influence, micro-influenceur, contenu sponsorisé, fond blanc — 16:9' },
+                    { name: 'Audit', price: 75000, prompt: 'Audit réseaux sociaux, analyse de performance, rapport détaillé, fond blanc — 16:9' }
+                ],
+                'Publicité digitale': [
+                    { name: 'Meta Ads 1 mois', price: 50000, prompt: 'Meta Ads Facebook Instagram, campagne publicitaire, ciblage, fond blanc — 16:9' },
+                    { name: 'Google Ads 1 mois', price: 50000, prompt: 'Google Ads Search Display, publicité en ligne, fond blanc — 16:9' },
+                    { name: 'TikTok Ads 1 mois', price: 50000, prompt: 'TikTok Ads, publicité vidéo courte, campagne virale, fond blanc — 16:9' },
+                    { name: 'YouTube Ads 1 mois', price: 50000, prompt: 'YouTube Ads, publicité vidéo, campagne, fond blanc — 16:9' },
+                    { name: 'LinkedIn Ads 1 mois', price: 75000, prompt: 'LinkedIn Ads B2B, campagne professionnelle, fond blanc — 16:9' },
+                    { name: 'Campagne complète', price: 200000, prompt: 'Campagne publicitaire complète, 4 canaux, stratégie digitale, fond blanc — 16:9' }
+                ],
+                'SEO & Référencement': [
+                    { name: 'Google My Business', price: 35000, prompt: 'Google My Business optimisé, fiche entreprise, avis clients, fond blanc — 16:9' },
+                    { name: 'SEO on-page 1 mois', price: 100000, prompt: 'SEO on-page, optimisation de contenu, mots-clés, fond blanc — 16:9' },
+                    { name: 'SEO off-page 1 mois', price: 150000, prompt: 'SEO off-page, backlinks, netlinking, fond blanc — 16:9' },
+                    { name: 'Audit de site', price: 50000, prompt: 'Audit SEO de site, rapport d\'analyse, recommandations, fond blanc — 16:9' },
+                    { name: 'Mots-clés', price: 40000, prompt: 'Recherche de mots-clés, analyse sémantique, fond blanc — 16:9' },
+                    { name: 'Articles SEO', price: 60000, prompt: 'Articles SEO rédigés, contenu optimisé, blog, fond blanc — 16:9' },
+                    { name: 'Netlinking', price: 80000, prompt: 'Netlinking, backlinks de qualité, autorité de domaine, fond blanc — 16:9' }
+                ],
+                'Email marketing': [
+                    { name: 'Newsletter', price: 25000, prompt: 'Newsletter design, template email, communication, fond blanc — 16:9' },
+                    { name: 'Campagne automatisée', price: 50000, prompt: 'Campagne email automatisée, séquence marketing, fond blanc — 16:9' },
+                    { name: 'Templates', price: 30000, prompt: 'Templates email professionnels, 5 modèles design, fond blanc — 16:9' },
+                    { name: 'Segmentation', price: 20000, prompt: 'Segmentation de listes email, ciblage, fond blanc — 16:9' },
+                    { name: 'Envoi 1000', price: 15000, prompt: 'Envoi d\'emails, campagne 1000 contacts, fond blanc — 16:9' }
+                ],
+                'E-commerce': [
+                    { name: 'Boutique 20 prod', price: 300000, prompt: 'Boutique en ligne 20 produits, catalogue e-commerce, fond blanc — 16:9' },
+                    { name: 'Boutique 50 prod', price: 450000, prompt: 'Boutique en ligne 50 produits, e-commerce complet, fond blanc — 16:9' },
+                    { name: 'Mobile Money', price: 50000, prompt: 'Mobile Money paiement, Orange Money, MTN Moov, fond blanc — 16:9' },
+                    { name: 'Gestion commandes', price: 60000, prompt: 'Gestion des commandes, suivi, dashboard, fond blanc — 16:9' },
+                    { name: 'Appareils connectés', price: 0, prompt: 'Appareils connectés, smartphones, tablettes, objets connectés, fond blanc — 16:9' }
+                ]
+            },
+            'digi-print': {
+                'Offset': [
+                    { name: 'Flyers A5 500', price: 15000, prompt: 'Flyers offset, impression professionnelle, papier qualité, fond blanc — 16:9' },
+                    { name: 'Cartes de visite 100', price: 8000, prompt: 'Cartes de visite offset, impression premium, finition soignée, fond blanc — 16:9' },
+                    { name: 'Brochures 100', price: 50000, prompt: 'Brochures offset, impression couleur, pliée, fond blanc — 16:9' },
+                    { name: 'Catalogues', price: 80000, prompt: 'Catalogues offset, impression grand tirage, fond blanc — 16:9' },
+                    { name: 'Affiches', price: 40000, prompt: 'Affiches offset, grand format, impression qualité, fond blanc — 16:9' }
+                ],
+                'Numérique': [
+                    { name: 'Livre 1 ex', price: 15000, prompt: 'Livre numérique imprimé, couverture personnalisée, fond blanc — 16:9' },
+                    { name: 'Story Book 1', price: 25000, prompt: 'Story Book imprimé, histoire personnelle, fond blanc — 16:9' },
+                    { name: 'Photos', price: 5000, prompt: 'Photos imprimées, qualité photo, couleurs vives, fond blanc — 16:9' },
+                    { name: 'Posters', price: 15000, prompt: 'Posters imprimés, affiches, fond blanc — 16:9' },
+                    { name: 'Faire-part', price: 25000, prompt: 'Faire-part mariage, baptême, cartes d\'invitation, fond blanc — 16:9' },
+                    { name: 'Albums photo', price: 30000, prompt: 'Album photo imprimé, souvenirs, couverture personnalisée, fond blanc — 16:9' }
+                ],
+                'Grand format': [
+                    { name: 'Bâche 2x3m', price: 30000, prompt: 'Bâche grand format 2x3m, impression sur bâche, publicité, fond blanc — 16:9' },
+                    { name: 'Bâche 3x4m', price: 60000, prompt: 'Bâche grand format 3x4m, impression qualité, fond blanc — 16:9' },
+                    { name: 'Bâche 4x6m', price: 120000, prompt: 'Grande bâche 4x6m, impression grand format, publicité, fond blanc — 16:9' },
+                    { name: 'Bâche sur mesure', price: 5000, prompt: 'Bâche sur mesure, impression personnalisée, grand format, fond blanc — 16:9' },
+                    { name: 'Kakémonos', price: 25000, prompt: 'Kakémono roll-up, stand exposition, impression grand format, fond blanc — 16:9' },
+                    { name: 'Panneaux', price: 50000, prompt: 'Panneaux d\'affichage, impression grand format, signalétique, fond blanc — 16:9' },
+                    { name: 'Enseignes', price: 200000, prompt: 'Enseigne lumineuse, lettres 3D, signalétique de façade, fond blanc — 16:9' },
+                    { name: 'Totems', price: 300000, prompt: 'Totem publicitaire, signalétique d\'entrée, impression grand format, fond blanc — 16:9' },
+                    { name: 'Banderoles', price: 20000, prompt: 'Banderole déroulante, impression grand format, événement, fond blanc — 16:9' }
+                ],
+                'Textile': [
+                    { name: 'T-shirt simple', price: 10000, prompt: 'T-shirt imprimé, personnalisation textile, sérigraphie, fond blanc — 16:9' },
+                    { name: 'T-shirt DTF', price: 15000, prompt: 'T-shirt DTF, impression textile, transfert, fond blanc — 16:9' },
+                    { name: 'T-shirt sublimation', price: 12000, prompt: 'T-shirt sublimation, impression textile, couleurs vives, fond blanc — 16:9' },
+                    { name: 'Polo', price: 15000, prompt: 'Polo brodé, uniforme d\'entreprise, broderie textile, fond blanc — 16:9' },
+                    { name: 'Sweat', price: 25000, prompt: 'Sweat imprimé, vêtement personnalisé, fond blanc — 16:9' },
+                    { name: 'Hoodie', price: 30000, prompt: 'Hoodie imprimé, sweat à capuche personnalisé, fond blanc — 16:9' },
+                    { name: 'Veste bomber', price: 40000, prompt: 'Veste bomber personnalisée, broderie, vêtement streetwear, fond blanc — 16:9' },
+                    { name: 'Pagne', price: 25000, prompt: 'Pagne personnalisé, tissu wax imprimé, culture africaine, fond blanc — 16:9' },
+                    { name: 'Tote bag', price: 5000, prompt: 'Tote bag imprimé, sac personnalisé, textile, fond blanc — 16:9' },
+                    { name: 'Casquette', price: 8000, prompt: 'Casquette brodée, accessoire personnalisé, fond blanc — 16:9' }
+                ],
+                'Sublimation': [
+                    { name: 'Mug', price: 7500, prompt: 'Mug sublimation, impression sur mug, cadeau personnalisé, fond blanc — 16:9' },
+                    { name: 'Tasse', price: 8000, prompt: 'Tasse sublimation, personnalisation, cadeau d\'entreprise, fond blanc — 16:9' },
+                    { name: 'Tapis de souris', price: 5000, prompt: 'Tapis de souris sublimation, accessoire personnalisé, fond blanc — 16:9' },
+                    { name: 'Casquette', price: 10000, prompt: 'Casquette sublimation, accessoire personnalisé, fond blanc — 16:9' },
+                    { name: 'T-shirt sublimation', price: 12000, prompt: 'T-shirt sublimation, impression textile, couleurs vibrantes, fond blanc — 16:9' },
+                    { name: 'Pagne sublimation', price: 25000, prompt: 'Pagne sublimation, tissu imprimé, culture africaine, fond blanc — 16:9' },
+                    { name: 'Tableau aluminium', price: 20000, prompt: 'Tableau aluminium sublimation, impression sur métal, fond blanc — 16:9' },
+                    { name: 'Bouteille isotherme', price: 15000, prompt: 'Bouteille isotherme sublimation, accessoire personnalisé, fond blanc — 16:9' }
+                ],
+                'DTF': [
+                    { name: 'T-shirt DTF', price: 15000, prompt: 'T-shirt DTF, transfert direct, impression textile, fond blanc — 16:9' },
+                    { name: 'Polo DTF', price: 18000, prompt: 'Polo DTF, impression textile, uniforme d\'entreprise, fond blanc — 16:9' },
+                    { name: 'Sweat DTF', price: 25000, prompt: 'Sweat DTF, impression textile, personnalisation, fond blanc — 16:9' },
+                    { name: 'Tote bag DTF', price: 8000, prompt: 'Tote bag DTF, impression sur sac, accessoire personnalisé, fond blanc — 16:9' },
+                    { name: 'Casquette DTF', price: 10000, prompt: 'Casquette DTF, impression, accessoire personnalisé, fond blanc — 16:9' },
+                    { name: 'Jean DTF', price: 20000, prompt: 'Jean DTF, impression sur denim, vêtement personnalisé, fond blanc — 16:9' }
+                ],
+                'Laser': [
+                    { name: 'Gravure bois', price: 15000, prompt: 'Gravure laser sur bois, découpe personnalisée, artisanat, fond blanc — 16:9' },
+                    { name: 'Gravure métal', price: 20000, prompt: 'Gravure laser sur métal, plaque personnalisée, fond blanc — 16:9' },
+                    { name: 'Gravure verre', price: 18000, prompt: 'Gravure laser sur verre, personnalisation, cadeau, fond blanc — 16:9' },
+                    { name: 'Plaque commémorative', price: 25000, prompt: 'Plaque commémorative gravée au laser, souvenir, fond blanc — 16:9' },
+                    { name: 'Trophée', price: 50000, prompt: 'Trophée gravé au laser, récompense personnalisée, fond blanc — 16:9' },
+                    { name: 'Cadeaux entreprise', price: 50000, prompt: 'Cadeaux d\'entreprise gravés au laser, personnalisation, fond blanc — 16:9' },
+                    { name: 'Sous-main', price: 20000, prompt: 'Sous-main bureau gravé au laser, personnalisation, fond blanc — 16:9' }
+                ],
+                'UV': [
+                    { name: 'Stylo', price: 5000, prompt: 'Stylo personnalisé UV, impression sur objet, cadeau d\'entreprise, fond blanc — 16:9' },
+                    { name: 'Clé USB', price: 8000, prompt: 'Clé USB personnalisée UV, objet publicitaire, fond blanc — 16:9' },
+                    { name: 'Bouteille', price: 12000, prompt: 'Bouteille personnalisée UV, objet personnalisé, fond blanc — 16:9' },
+                    { name: 'Coque téléphone', price: 7500, prompt: 'Coque téléphone UV, personnalisation, accessoire, fond blanc — 16:9' },
+                    { name: 'Bijou', price: 15000, prompt: 'Bijou personnalisé UV, création unique, fond blanc — 16:9' }
+                ],
+                '3D': [
+                    { name: 'Prototypage', price: 50000, prompt: 'Prototypage 3D, impression 3D, maquette, fond blanc — 16:9' },
+                    { name: 'Maquette', price: 60000, prompt: 'Maquette 3D, modèle architectural, impression 3D, fond blanc — 16:9' },
+                    { name: 'Pièce technique', price: 80000, prompt: 'Pièce technique 3D, impression 3D, composant, fond blanc — 16:9' },
+                    { name: 'Figurine', price: 50000, prompt: 'Figurine 3D, impression 3D, création artistique, fond blanc — 16:9' },
+                    { name: 'Bijou 3D', price: 30000, prompt: 'Bijou 3D, création unique, impression 3D, fond blanc — 16:9' },
+                    { name: 'Modèle architectural', price: 200000, prompt: 'Modèle architectural 3D, maquette, fond blanc — 16:9' }
+                ],
+                'Pagne & Broderie': [
+                    { name: 'Pagne wax', price: 25000, prompt: 'Pagne wax personnalisé, tissu africain, culture, fond blanc — 16:9' },
+                    { name: 'Pagne kente', price: 30000, prompt: 'Pagne kente personnalisé, tissu traditionnel, fond blanc — 16:9' },
+                    { name: 'Pagne bazin', price: 35000, prompt: 'Pagne bazin personnalisé, tissu luxe, fond blanc — 16:9' },
+                    { name: 'Broderie pagne', price: 10000, prompt: 'Broderie sur pagne, personnalisation textile, fond blanc — 16:9' },
+                    { name: 'Broderie boubou', price: 15000, prompt: 'Broderie sur boubou, vêtement africain personnalisé, fond blanc — 16:9' },
+                    { name: 'Broderie chemise', price: 10000, prompt: 'Broderie sur chemise, personnalisation, fond blanc — 16:9' },
+                    { name: 'Broderie sac', price: 8000, prompt: 'Broderie sur sac, personnalisation, accessoire, fond blanc — 16:9' }
+                ],
+                'Impression à la demande': [
+                    { name: 'T-shirt POD', price: 12000, prompt: 'T-shirt impression à la demande, 1 pièce, fond blanc — 16:9' },
+                    { name: 'Mug POD', price: 8000, prompt: 'Mug impression à la demande, 1 pièce, fond blanc — 16:9' },
+                    { name: 'Tote bag POD', price: 6000, prompt: 'Tote bag impression à la demande, 1 pièce, fond blanc — 16:9' },
+                    { name: 'Photo POD', price: 2000, prompt: 'Photo impression à la demande, tirage unique, fond blanc — 16:9' },
+                    { name: 'Poster POD', price: 5000, prompt: 'Poster impression à la demande, 1 pièce, fond blanc — 16:9' },
+                    { name: 'Story Book POD', price: 25000, prompt: 'Story Book impression à la demande, 1 exemplaire, fond blanc — 16:9' },
+                    { name: 'Délai express', price: 5000, prompt: 'Délai express 24h, impression rapide, fond blanc — 16:9' }
+                ]
+            }
+        };
+        
+        const shopData = {
+            'Ebooks & Formations': [
+                { name: 'Ebook Logo', price: 15000, prompt: 'Ebook logo, couverture design, livre numérique, fond blanc — 16:9' },
+                { name: 'Ebook CM', price: 25000, prompt: 'Ebook community manager, couverture professionnelle, fond blanc — 16:9' },
+                { name: 'Ebook Digitaliser', price: 35000, prompt: 'Ebook digitaliser, business, fond blanc — 16:9' },
+                { name: 'Ebook Impression', price: 20000, prompt: 'Ebook impression, guide complet, fond blanc — 16:9' },
+                { name: 'Ebook Story Book', price: 25000, prompt: 'Ebook story book, guide, fond blanc — 16:9' },
+                { name: 'Ebook Infographie', price: 25000, prompt: 'Ebook infographie, guide, fond blanc — 16:9' }
+            ],
+            'Templates & Packs': [
+                { name: 'Pack Logo', price: 15000, prompt: 'Pack templates logo, 5 designs Canva, fond blanc — 16:9' },
+                { name: 'Pack Réseaux', price: 35000, prompt: 'Pack templates réseaux sociaux, 30 designs, fond blanc — 16:9' },
+                { name: 'Pack Site web', price: 50000, prompt: 'Pack templates site web, HTML CSS, fond blanc — 16:9' },
+                { name: 'Pack Impression', price: 25000, prompt: 'Pack templates impression, flyers cartes, fond blanc — 16:9' },
+                { name: 'Pack E-commerce', price: 75000, prompt: 'Pack templates e-commerce, 20 designs, fond blanc — 16:9' },
+                { name: 'Pack Infographie', price: 45000, prompt: 'Pack templates infographie, 5 designs, fond blanc — 16:9' },
+                { name: 'Pack Motion design', price: 65000, prompt: 'Pack templates motion design, 5 animations, fond blanc — 16:9' }
+            ],
+            'Outils de montage': [
+                { name: 'Seedance 1 mois', price: 15000, prompt: 'Seedance génération vidéo, interface, fond blanc — 16:9' },
+                { name: 'CapCut Pro 1 mois', price: 8000, prompt: 'CapCut Pro montage vidéo, interface, fond blanc — 16:9' },
+                { name: 'Canva Pro 1 mois', price: 10000, prompt: 'Canva Pro design, interface, fond blanc — 16:9' },
+                { name: 'ElevenLabs 1 mois', price: 10000, prompt: 'ElevenLabs voix-off, interface, fond blanc — 16:9' },
+                { name: 'VolcEngine 1 mois', price: 15000, prompt: 'VolcEngine images IA, interface, fond blanc — 16:9' },
+                { name: 'Adobe Creative Cloud', price: 10000, prompt: 'Adobe Creative Cloud, suite Adobe, fond blanc — 16:9' }
+            ],
+            'Smartphones': [
+                { name: 'iPhone 15 Pro Max', price: 1200000, prompt: 'iPhone 15 Pro Max, smartphone Apple, fond blanc — 16:9' },
+                { name: 'iPhone 15 Pro', price: 1100000, prompt: 'iPhone 15 Pro, smartphone Apple, fond blanc — 16:9' },
+                { name: 'iPhone 15', price: 800000, prompt: 'iPhone 15, smartphone Apple, fond blanc — 16:9' },
+                { name: 'Samsung S24 Ultra', price: 1100000, prompt: 'Samsung S24 Ultra, smartphone Samsung, fond blanc — 16:9' },
+                { name: 'Samsung S24+', price: 900000, prompt: 'Samsung S24+, smartphone Samsung, fond blanc — 16:9' },
+                { name: 'Samsung S24', price: 750000, prompt: 'Samsung S24, smartphone Samsung, fond blanc — 16:9' },
+                { name: 'Samsung A55', price: 400000, prompt: 'Samsung A55, smartphone Samsung, fond blanc — 16:9' },
+                { name: 'Xiaomi 14 Pro', price: 600000, prompt: 'Xiaomi 14 Pro, smartphone Xiaomi, fond blanc — 16:9' },
+                { name: 'Tecno Camon 20 Pro', price: 250000, prompt: 'Tecno Camon 20 Pro, smartphone Tecno, fond blanc — 16:9' },
+                { name: 'Infinix Zero 40', price: 300000, prompt: 'Infinix Zero 40, smartphone Infinix, fond blanc — 16:9' }
+            ],
+            'Ordinateurs': [
+                { name: 'MacBook Pro 16"', price: 2500000, prompt: 'MacBook Pro 16", ordinateur Apple, fond blanc — 16:9' },
+                { name: 'MacBook Pro 14"', price: 2000000, prompt: 'MacBook Pro 14", ordinateur Apple, fond blanc — 16:9' },
+                { name: 'MacBook Air 15"', price: 1200000, prompt: 'MacBook Air 15", ordinateur Apple, fond blanc — 16:9' },
+                { name: 'HP EliteBook 840', price: 800000, prompt: 'HP EliteBook 840, ordinateur HP, fond blanc — 16:9' },
+                { name: 'Dell XPS 16', price: 900000, prompt: 'Dell XPS 16, ordinateur Dell, fond blanc — 16:9' },
+                { name: 'Lenovo ThinkPad', price: 700000, prompt: 'Lenovo ThinkPad, ordinateur Lenovo, fond blanc — 16:9' },
+                { name: 'PC de bureau', price: 400000, prompt: 'PC de bureau, ordinateur fixe, fond blanc — 16:9' },
+                { name: 'iMac 24"', price: 2000000, prompt: 'iMac 24, ordinateur tout-en-un Apple, fond blanc — 16:9' }
+            ],
+            'Tablettes': [
+                { name: 'iPad Pro 13"', price: 1000000, prompt: 'iPad Pro 13", tablette Apple, fond blanc — 16:9' },
+                { name: 'iPad Air 11"', price: 700000, prompt: 'iPad Air 11", tablette Apple, fond blanc — 16:9' },
+                { name: 'Samsung Tab S9', price: 600000, prompt: 'Samsung Tab S9, tablette Samsung, fond blanc — 16:9' },
+                { name: 'Samsung Tab A9+', price: 300000, prompt: 'Samsung Tab A9+, tablette Samsung, fond blanc — 16:9' },
+                { name: 'Huawei MatePad', price: 400000, prompt: 'Huawei MatePad, tablette Huawei, fond blanc — 16:9' }
+            ],
+            'Appareils connectés': [
+                { name: 'Apple Watch Ultra 2', price: 600000, prompt: 'Apple Watch Ultra 2, montre connectée, fond blanc — 16:9' },
+                { name: 'Apple Watch Series 10', price: 400000, prompt: 'Apple Watch Series 10, montre connectée, fond blanc — 16:9' },
+                { name: 'Samsung Watch 7', price: 350000, prompt: 'Samsung Watch 7, montre connectée, fond blanc — 16:9' },
+                { name: 'Huawei Watch GT 5', price: 250000, prompt: 'Huawei Watch GT 5, montre connectée, fond blanc — 16:9' },
+                { name: 'Amazon Echo Studio', price: 100000, prompt: 'Amazon Echo Studio, enceinte connectée, fond blanc — 16:9' },
+                { name: 'Google Nest Audio', price: 80000, prompt: 'Google Nest Audio, enceinte connectée, fond blanc — 16:9' },
+                { name: 'JBL Flip 6', price: 120000, prompt: 'JBL Flip 6, enceinte Bluetooth, fond blanc — 16:9' }
+            ],
+            'Équipements d\'impression': [
+                { name: 'Imprimante HP', price: 150000, prompt: 'Imprimante HP, équipement d\'impression, fond blanc — 16:9' },
+                { name: 'Imprimante Canon', price: 180000, prompt: 'Imprimante Canon, équipement d\'impression, fond blanc — 16:9' },
+                { name: 'Imprimante DTF', price: 2500000, prompt: 'Imprimante DTF, équipement d\'impression textile, fond blanc — 16:9' },
+                { name: 'Presse sublimation', price: 1500000, prompt: 'Presse à sublimation, équipement, fond blanc — 16:9' },
+                { name: 'Cricut Maker 3', price: 400000, prompt: 'Cricut Maker 3, découpe vinyle, fond blanc — 16:9' },
+                { name: 'Silhouette Cameo 4', price: 350000, prompt: 'Silhouette Cameo 4, découpe vinyle, fond blanc — 16:9' }
+            ]
+        };
+        
+        // State
+        let cart = [];
+        let currentCategory = 'digi-concept';
+        let loyaltyPoints = 0;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadServices(currentCategory);
+            loadShop();
+            initDarkMode();
+            initEventListeners();
+            loadFromStorage();
+        });
+        
+        // Functions
+        function loadServices(category) {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = '';
+            
+            const categoryData = servicesData[category];
+            if (!categoryData) return;
+            
+            Object.entries(categoryData).forEach(([subcategory, services]) => {
+                const card = document.createElement('div');
+                card.className = 'glass p-6 animate-fade-in';
+                
+                let servicesHTML = '';
+                services.forEach((service, index) => {
+                    servicesHTML += `
+                        <div class="border-b border-white/10 py-3 last:border-0">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-semibold">${service.name}</h4>
+                                <span class="text-primary font-bold">${service.price > 0 ? service.price.toLocaleString() + ' FCFA' : 'Sur devis'}</span>
+                            </div>
+                            <button onclick="addToCart('${category}', '${subcategory}', '${service.name}', ${service.price})" class="glass-button px-4 py-2 text-sm w-full">
+                                <i class="fas fa-cart-plus mr-2"></i>Ajouter au panier
+                            </button>
+                        </div>
+                    `;
+                });
+                
+                card.innerHTML = `
+                    <h3 class="text-xl font-bold mb-4 text-primary">${subcategory}</h3>
+                    <div class="space-y-2">
+                        ${servicesHTML}
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+        
+        function loadShop() {
+            const grid = document.getElementById('shopGrid');
+            grid.innerHTML = '';
+            
+            Object.entries(shopData).forEach(([category, items]) => {
+                const card = document.createElement('div');
+                card.className = 'glass p-6 animate-fade-in';
+                
+                let itemsHTML = '';
+                items.forEach((item) => {
+                    itemsHTML += `
+                        <div class="border-b border-white/10 py-3 last:border-0">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-semibold">${item.name}</h4>
+                                <span class="text-primary font-bold">${item.price.toLocaleString()} FCFA</span>
+                            </div>
+                            <button onclick="addToCart('shop', '${category}', '${item.name}', ${item.price})" class="glass-button px-4 py-2 text-sm w-full">
+                                <i class="fas fa-cart-plus mr-2"></i>Ajouter au panier
+                            </button>
+                        </div>
+                    `;
+                });
+                
+                card.innerHTML = `
+                    <h3 class="text-xl font-bold mb-4 text-primary">${category}</h3>
+                    <div class="space-y-2">
+                        ${itemsHTML}
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+        
+        function addToCart(type, category, name, price) {
+            const existingItem = cart.find(item => item.name === name && item.category === category);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    type,
+                    category,
+                    name,
+                    price,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            saveToStorage();
+            
+            // Show notification
+            showNotification('Produit ajouté au panier!');
+        }
+        
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+        
+        function showCart() {
+            const modal = document.getElementById('cartModal');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-center opacity-70">Votre panier est vide</p>';
+                cartTotal.textContent = '0 FCFA';
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="glass p-4 flex justify-between items-center">
+                        <div>
+                            <h4 class="font-semibold">${item.name}</h4>
+                            <p class="text-sm opacity-70">${item.category}</p>
+                            <div class="flex items-center mt-2">
+                                <button onclick="updateQuantity(${index}, -1)" class="glass-button px-2 py-1">-</button>
+                                <span class="mx-3">${item.quantity}</span>
+                                <button onclick="updateQuantity(${index}, 1)" class="glass-button px-2 py-1">+</button>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-primary">${(item.price * item.quantity).toLocaleString()} FCFA</div>
+                            <button onclick="removeFromCart(${index})" class="text-sm text-red-500 mt-2">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotal.textContent = total.toLocaleString() + ' FCFA';
+            }
+            
+            modal.classList.remove('hidden');
+        }
+        
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCart();
+            showCart();
+            saveToStorage();
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+            showCart();
+            saveToStorage();
+        }
+        
+        function showCheckout() {
+            const cartModal = document.getElementById('cartModal');
+            const checkoutModal = document.getElementById('checkoutModal');
+            const checkoutTotal = document.getElementById('checkoutTotal');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            checkoutTotal.textContent = total.toLocaleString() + ' FCFA';
+            
+            cartModal.classList.add('hidden');
+            checkoutModal.classList.remove('hidden');
+        }
+        
+        function initDarkMode() {
+            const toggle = document.getElementById('darkModeToggle');
+            const isDark = localStorage.getItem('darkMode') === 'true';
+            
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+            }
+            
+            toggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                localStorage.setItem('darkMode', document.documentElement.classList.contains('dark'));
+            });
+        }
+        
+        function initEventListeners() {
+            // Service tabs
+            document.querySelectorAll('.service-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.service-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentCategory = tab.dataset.category;
+                    loadServices(currentCategory);
+                });
+            });
+            
+            // Cart
+            document.getElementById('cartButton').addEventListener('click', showCart);
+            document.getElementById('closeCart').addEventListener('click', () => {
+                document.getElementById('cartModal').classList.add('hidden');
+            });
+            document.getElementById('checkoutButton').addEventListener('click', showCheckout);
+            document.getElementById('closeCheckout').addEventListener('click', () => {
+                document.getElementById('checkoutModal').classList.add('hidden');
+            });
+            
+            // Checkout form
+            document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                processOrder();
+            });
+            
+            // Contact form
+            document.getElementById('contactForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showNotification('Message envoyé avec succès!');
+                e.target.reset();
+            });
+            
+            // Mobile menu
+            document.getElementById('mobileMenuButton').addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.toggle('hidden');
+            });
+            
+            // Loyalty
+            document.getElementById('loyaltyButton').addEventListener('click', () => {
+                document.getElementById('loyaltyModal').classList.toggle('hidden');
+            });
+            document.getElementById('closeLoyalty').addEventListener('click', () => {
+                document.getElementById('loyaltyModal').classList.add('hidden');
+            });
+            
+            // Close modals on overlay click
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) {
+                        overlay.classList.add('hidden');
+                    }
+                });
+            });
+        }
+        
+        function processOrder() {
+            const form = document.getElementById('checkoutForm');
+            const formData = new FormData(form);
+            
+            // Calculate loyalty points
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const pointsEarned = Math.floor(total / 1000);
+            loyaltyPoints += pointsEarned;
+            
+            // Send order via WhatsApp
+            const orderDetails = cart.map(item => 
+                `${item.name} x${item.quantity} - ${(item.price * item.quantity).toLocaleString()} FCFA`
+            ).join('\n');
+            
+            const message = `
+*Nouvelle Commande 718Digital*
+
+*Client:* ${formData.get('name')} ${formData.get('firstname')}
+*Email:* ${formData.get('email')}
+*Téléphone:* ${formData.get('phone')}
+*Adresse:* ${formData.get('address')}
+*Paiement:* ${formData.get('payment')}
+
+*Commande:*
+${orderDetails}
+
+*Total:* ${total.toLocaleString()} FCFA
+${formData.get('loyalty') ? '*Code fidélité:* ' + formData.get('loyalty') : ''}
+            `.trim();
+            
+            // Open WhatsApp
+            window.open(`https://wa.me/225XXXXXXXX?text=${encodeURIComponent(message)}`, '_blank');
+            
+            // Clear cart
+            cart = [];
+            updateCart();
+            saveToStorage();
+            
+            // Close modal
+            document.getElementById('checkoutModal').classList.add('hidden');
+            form.reset();
+            
+            // Update loyalty display
+            document.getElementById('loyaltyPoints').textContent = loyaltyPoints;
+            
+            showNotification('Commande envoyée! Nous vous contacterons bientôt.');
+        }
+        
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 glass px-6 py-4 z-50 animate-fade-in';
+            notification.innerHTML = `<i class="fas fa-check-circle text-primary mr-2"></i>${message}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        function saveToStorage() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            localStorage.setItem('loyaltyPoints', loyaltyPoints.toString());
+        }
+        
+        function loadFromStorage() {
+            const savedCart = localStorage.getItem('cart');
+            const savedPoints = localStorage.getItem('loyaltyPoints');
+            
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCart();
+            }
+            
+            if (savedPoints) {
+                loyaltyPoints = parseInt(savedPoints);
+                document.getElementById('loyaltyPoints').textContent = loyaltyPoints;
+            }
+        }
+    </script>
+</body>
+</html>
